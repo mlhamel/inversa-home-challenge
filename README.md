@@ -4,7 +4,10 @@ An interactive, natural-language-driven web application to explore in real time 
 
 > **Core question:** "How do smoke plumes from active wildfires and shifting wind patterns degrade air quality in downwind communities, and how does this evolve over time?"
 
-> **Live demo:** <https://web-ui-yvllqhsf5a-nn.a.run.app/> — map, timeline, and natural-language chat, gated by a throwaway basic-auth prompt (user `demo`, password `inversa-demo-2026`; how to rotate it in the [deployment section](#one-time-cloud-deployment-phase-6)).
+> **Live demo:** retired 2026-12-20 — the GCP project backing
+> <https://web-ui-yvllqhsf5a-nn.a.run.app/> was deleted to stop billing. The map,
+> timeline, and chat still run locally (see [Getting started](#getting-started));
+> the deployment section below is kept as a record of how the demo was shipped.
 
 ## The problem
 
@@ -59,7 +62,7 @@ Phased build per [`specs/README.md` §2](specs/README.md) — one step per PR, e
 | 3. DuckDB + FastMCP | `services/api` engine + `/mcp` | ✅ Done — #13 |
 | 4. FastAPI + agent | REST + SSE chat, golden prompts | ✅ Done — #20, #22 |
 | 5. Frontend | Map, timeline, chat drawer | ✅ Done — #24 |
-| 6. Cloud deployment | Terraform + CI/CD → public demo URL | ✅ Done — #27, #32, #38 |
+| 6. Cloud deployment | Terraform + CI/CD → public demo URL | ✅ Done — #27, #32, #38 (demo retired 2026-12-20) |
 
 ## Build journal
 
@@ -87,6 +90,10 @@ make serve                    # API on :8000 + web UI on :3000 — Ctrl-C stops 
 ```
 
 ## One-time cloud deployment (Phase 6)
+
+> **Retired 2026-12-20:** the demo this section describes was taken down — the
+> GCP project was deleted after unlinking billing, and the `deploy` workflow is
+> disabled. Kept for the record; nothing below is currently live.
 
 The deploy workflow (`.github/workflows/deploy.yml`) runs on every merge to `main`:
 it re-runs the verify gate, builds/pushes the `backend`, `ingestion`, and `frontend`

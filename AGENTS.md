@@ -5,6 +5,8 @@ This repository implements the Inversa Engineering Challenge: a real-time and hi
 
 All implementation decisions MUST strictly follow the OKF specifications in `specs/README.md` (`specs/00` through `specs/09`). Never invent alternative schemas, storage formats, or endpoints.
 
+**Status note (2026-12-20):** the deployed GCP demo was retired — the `inversa-home-challenge` project was deleted, billing was unlinked, and the `deploy` workflow is disabled. The mission and boundaries above still govern the in-tree code and local exercise (`make serve`); `infra/` and `.github/workflows/deploy.yml` remain as the record of how the demo was shipped.
+
 ## 2. Hard Architectural Boundaries (Do Not Violate)
 1. **Protobuf is the Single Source of Truth:**
    - Never hand-write duplicate Python dataclasses or TypeScript interfaces for telemetry or grounding payloads.
